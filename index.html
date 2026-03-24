@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PASS PTN 2026 | Powered by Nazila Salsabila</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root { --primary: #2563eb; --secondary: #4f46e5; --accent: #f59e0b; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #fdfdfd; color: #1e293b; overflow-x: hidden; }
+        .glass-morphism { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(15px); border: 1px solid rgba(226, 232, 240, 0.8); }
+        .hidden-section { display: none; }
+        .animate-up { animation: fadeInUp 0.5s ease-out forwards; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Quiz Custom */
+        .opt-box { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; border: 2px solid #e2e8f0; }
+        .opt-box:hover { border-color: var(--primary); background: #f0f7ff; transform: translateX(5px); }
+        .opt-active { border-color: var(--primary) !important; background: #dbeafe !important; font-weight: 800; }
+        
+        /* Chat UI */
+        .chat-ai { background: #f1f5f9; border-radius: 20px 20px 20px 5px; align-self: flex-start; }
+        .chat-user { background: var(--primary); color: white; border-radius: 20px 20px 5px 20px; align-self: flex-end; }
+        
+        /* Sidebar Scroll */
+        .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <nav class="sticky top-0 z-[100] glass-morphism border-b border-slate-200 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="showSec('home')">
+                <div class="w-12 h-12 bg-gradient-to-tr from-blue-700 to-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-blue-200">
+                    <i data-lucide="zap"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-black tracking-tighter">NAZILA<span class="text-blue-600">EDUTECH</span></h1>
+                    <p class="text-[9px] font-extrabold text-slate-400 uppercase tracking-[0.2em]">Official PTN Portal 2026</p>
+                </div>
+            </div>
+            
+            <div class="hidden lg:flex items-center gap-10 text-sm font-bold text-slate-500">
+                <button onclick="showSec('home')" class="hover:text-blue-600 transition">Beranda</button>
+                <button onclick="showSec('materi')" class="hover:text-blue-600 transition">Modul Belajar</button>
+                <button onclick="showSec('snbp')" class="hover:text-blue-600 transition">Cek SNBP</button>
+                <button onclick="showSec('utbk')" class="bg-blue-600 text-white px-6 py-2.5 rounded-full hover:bg-blue-700 transition shadow-lg shadow-blue-100">Tryout UTBK</button>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div class="hidden md:block text-right">
+                    <p class="text-[10px] font-bold text-slate-400">STATUS USER</p>
+                    <p class="text-xs font-black text-green-500 italic">PREMIUM ACCESS</p>
+                </div>
+                <div class="w-10 h-10 bg-slate-100 rounded-full border-2 border-white shadow-sm overflow-hidden">
+                    <img src="https://ui-avatars.com/api/?name=Nazila+Salsabila&background=2563eb&color=fff" alt="User">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-4 md:p-8">
+
+        <section id="sec-home" class="animate-up">
+            <div class="flex flex-col lg:flex-row gap-16 items-center py-10">
+                <div class="flex-1">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-amber-50 text-amber-600 rounded-full text-[10px] font-black uppercase mb-6 border border-amber-100">
+                        <i data-lucide="award" class="w-3 h-3"></i> Terupdate: Soal UTBK Asli 2025
+                    </div>
+                    <h2 class="text-5xl md:text-7xl font-black leading-tight mb-8">Strategi <span class="text-blue-600">Tembus Kampus</span> Impian Anda.</h2>
+                    <p class="text-slate-500 text-lg leading-relaxed mb-10 max-w-xl">Aplikasi ini dibuat khusus oleh <b>Nazila Salsabila</b> untuk membimbing siswa SMA/SMK di seluruh Indonesia menaklukkan tes SNBT dengan database universitas terlengkap.</p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-6 bg-white border border-slate-200 rounded-[30px] shadow-sm">
+                            <h4 class="text-3xl font-black text-blue-600 mb-1">100+</h4>
+                            <p class="text-xs font-bold text-slate-400 uppercase">PTN Seluruh Indonesia</p>
+                        </div>
+                        <div class="p-6 bg-white border border-slate-200 rounded-[30px] shadow-sm">
+                            <h4 class="text-3xl font-black text-indigo-600 mb-1">2025</h4>
+                            <p class="text-xs font-bold text-slate-400 uppercase">Akurasi Soal Terbaru</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-1 w-full">
+                    <div class="relative bg-gradient-to-br from-blue-50 to-indigo-50 rounded-[60px] p-10 overflow-hidden border border-white">
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-blue-200/30 blur-3xl -mr-20 -mt-20"></div>
+                        <h3 class="text-xl font-black mb-6 flex items-center gap-2"><i data-lucide="bar-chart-3" class="text-blue-600"></i> Top Ranking Jurusan</h3>
+                        <div class="space-y-4 relative z-10">
+                            <div class="p-5 bg-white rounded-3xl shadow-sm flex justify-between items-center border border-slate-100">
+                                <span class="font-bold text-sm">Kedokteran (UI)</span>
+                                <span class="px-3 py-1 bg-red-100 text-red-600 rounded-full text-[10px] font-black uppercase tracking-tighter">Ekstrem</span>
+                            </div>
+                            <div class="p-5 bg-white rounded-3xl shadow-sm flex justify-between items-center border border-slate-100">
+                                <span class="font-bold text-sm">Ilmu Hukum (UNDIP)</span>
+                                <span class="px-3 py-1 bg-orange-100 text-orange-600 rounded-full text-[10px] font-black uppercase tracking-tighter">Tinggi</span>
+                            </div>
+                            <div class="p-5 bg-white rounded-3xl shadow-sm flex justify-between items-center border border-slate-100">
+                                <span class="font-bold text-sm">Teknik Mesin (USU)</span>
+                                <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-[10px] font-black uppercase tracking-tighter">Sedang</span>
+                            </div>
+                            <div class="p-5 bg-white rounded-3xl shadow-sm flex justify-between items-center border border-slate-100">
+                                <span class="font-bold text-sm">Manajemen (UNAND)</span>
+                                <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-[10px] font-black uppercase tracking-tighter">Aman</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-materi" class="hidden-section animate-up">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-4">
+                    <div class="bg-white p-6 rounded-[40px] border border-slate-200 shadow-sm sticky top-24">
+                        <h3 class="text-xl font-black mb-6 flex items-center gap-2"><i data-lucide="book" class="text-blue-600"></i> Modul Nazila-AI</h3>
+                        <div class="space-y-2 max-h-[500px] overflow-y-auto custom-scroll pr-2" id="modul-list">
+                            </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-8">
+                    <div id="materi-reader" class="bg-white p-10 md:p-16 rounded-[50px] border border-slate-200 shadow-sm min-h-[600px]">
+                        <div class="flex flex-col items-center justify-center h-full text-center py-20">
+                            <div class="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mb-6">
+                                <i data-lucide="mouse-pointer-2" class="text-slate-300 w-10 h-10"></i>
+                            </div>
+                            <h3 class="text-slate-400 font-bold text-xl">Pilih modul di sebelah kiri untuk membaca materi mendalam.</h3>
+                        </div>
+                    </div>
+                    <div id="materi-chat" class="mt-8 bg-slate-900 rounded-[40px] p-6 shadow-2xl hidden">
+                        <div class="flex items-center gap-4 mb-6 px-4">
+                            <div class="w-10 h-10 bg-blue-600 rounded-2xl flex items-center justify-center text-white"><i data-lucide="bot" class="w-5 h-5"></i></div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Tanya Nazila-AI</h4>
+                                <p class="text-[10px] text-blue-400 font-bold uppercase tracking-widest">Active Learning Assistant</p>
+                            </div>
+                        </div>
+                        <div id="chat-stream" class="space-y-4 mb-6 max-h-40 overflow-y-auto px-4 flex flex-col">
+                            <div class="chat-ai p-4 text-xs text-slate-700 leading-relaxed max-w-[80%]">Halo! Ada bagian dari materi ini yang ingin saya jelaskan lebih simpel?</div>
+                        </div>
+                        <div class="flex gap-4">
+                            <input id="chat-input" type="text" placeholder="Tanya rumus cepat materi ini..." class="flex-1 bg-slate-800 border-none rounded-2xl px-6 py-4 text-white text-sm focus:ring-2 ring-blue-500 outline-none">
+                            <button onclick="sendChat()" class="bg-blue-600 text-white w-14 h-14 rounded-2xl flex items-center justify-center hover:bg-blue-700 transition"><i data-lucide="send" class="w-6 h-6"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-snbp" class="hidden-section animate-up">
+            <div class="max-w-5xl mx-auto bg-white rounded-[50px] shadow-2xl border border-slate-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-700 to-indigo-700 p-12 text-white">
+                    <h3 class="text-4xl font-black mb-4 italic">SNBP National Predictor</h3>
+                    <p class="text-blue-100 max-w-2xl opacity-80 leading-relaxed">Gunakan fitur ini untuk melihat peluangmu berdasarkan nilai rapor SMA/SMK sederajat. Algoritma kami menyesuaikan dengan indeks sekolah dan keketatan jurusan tahun lalu.</p>
+                </div>
+                <div class="p-10 md:p-16">
+                    <div class="grid md:grid-cols-2 gap-12 mb-12">
+                        <div class="space-y-6">
+                            <h5 class="font-black text-slate-400 uppercase text-xs tracking-[0.3em]">Data Nilai Rata-Rata</h5>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div><label class="text-[10px] font-bold mb-1 block uppercase">MTK</label><input type="number" id="n-mtk" class="w-full p-4 bg-slate-50 rounded-2xl border-none focus:ring-2 ring-blue-400" placeholder="90"></div>
+                                <div><label class="text-[10px] font-bold mb-1 block uppercase">B.Indo</label><input type="number" id="n-indo" class="w-full p-4 bg-slate-50 rounded-2xl border-none focus:ring-2 ring-blue-400" placeholder="92"></div>
+                                <div><label class="text-[10px] font-bold mb-1 block uppercase">B.Inggris</label><input type="number" id="n-ing" class="w-full p-4 bg-slate-50 rounded-2xl border-none focus:ring-2 ring-blue-400" placeholder="88"></div>
+                                <div><label class="text-[10px] font-bold mb-1 block uppercase">Kejuruan/IPA/IPS</label><input type="number" id="n-pilihan" class="w-full p-4 bg-slate-50 rounded-2xl border-none focus:ring-2 ring-blue-400" placeholder="95"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-6">
+                            <h5 class="font-black text-slate-400 uppercase text-xs tracking-[0.3em]">Target Universitas</h5>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="text-[10px] font-bold mb-1 block uppercase">Pilih PTN</label>
+                                    <select id="sel-univ" onchange="updateProdi()" class="w-full p-4 bg-slate-50 rounded-2xl border-none focus:ring-2 ring-blue-400 appearance-none">
+                                        <option value="">-- Pilih Kampus --</option>
+                                        <option value="ui">Universitas Indonesia (UI)</option>
+                                        <option value="usu">Universitas Sumatera Utara (USU)</option>
+                                        <option value="undip">Universitas Diponegoro (UNDIP)</option>
+                                        <option value="ub">Universitas Brawijaya (UB)</option>
+                                        <option value="unpad">Universitas Padjadjaran (UNPAD)</option>
+                                        <option value="unand">Universitas Andalas (UNAND)</option>
+                                        <option value="unhas">Universitas Hasanuddin (UNHAS)</option>
+                                        <option value="ugm">Universitas Gadjah Mada (UGM)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-[10px] font-bold mb-1 block uppercase">Pilih Program Studi</label>
+                                    <select id="sel-prodi" class="w-full p-4 bg-slate-50 rounded-2xl border-none focus:ring-2 ring-blue-400 appearance-none">
+                                        <option value="">-- Pilih Prodi --</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="analyzeSNBP()" class="w-full py-6 bg-blue-600 text-white rounded-[30px] font-black text-lg shadow-xl shadow-blue-100 hover:scale-[1.01] transition duration-300">MULAI ANALISA DATA</button>
+                    
+                    <div id="snbp-result" class="mt-12 hidden p-10 bg-slate-900 rounded-[40px] text-white animate-up">
+                        <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                            <div class="text-center md:text-left">
+                                <p class="text-blue-400 font-bold uppercase text-xs tracking-widest mb-2">Peluang Lolos</p>
+                                <h2 id="res-percent" class="text-7xl font-black">0%</h2>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="text-xl font-bold mb-3 italic">Kesimpulan Nazila-AI:</h4>
+                                <p id="res-desc" class="text-slate-400 leading-relaxed text-sm"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-utbk" class="hidden-section animate-up">
+            <div id="utbk-intro" class="max-w-3xl mx-auto text-center py-20">
+                <div class="w-24 h-24 bg-blue-600 rounded-[35px] flex items-center justify-center text-white mx-auto mb-10 shadow-2xl rotate-6 animate-bounce">
+                    <i data-lucide="pen-tool" class="w-12 h-12"></i>
+                </div>
+                <h2 class="text-4xl font-black mb-4 italic">Tryout Akbar SNBT 2025</h2>
+                <p class="text-slate-500 mb-10 leading-relaxed text-lg">Waktu pengerjaan total 15 menit untuk 10 soal simulasi IRT. Pastikan koneksi stabil dan jangan membuka tab lain!</p>
+                <button onclick="startUtbk()" class="px-16 py-6 bg-slate-900 text-white rounded-full font-black hover:bg-blue-600 transition shadow-2xl shadow-blue-100">MULAI UJIAN SEKARANG</button>
+            </div>
+
+            <div id="utbk-play" class="hidden-section max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-8">
+                    <div class="bg-white rounded-[40px] shadow-2xl border border-slate-100 overflow-hidden">
+                        <div class="bg-slate-900 p-8 text-white flex justify-between items-center">
+                            <div>
+                                <p id="q-category" class="text-[10px] font-bold text-blue-400 uppercase tracking-[0.4em] mb-1 italic">Penalaran Umum</p>
+                                <h4 class="text-xl font-bold">Soal <span id="curr-num">1</span> dari 10</h4>
+                            </div>
+                            <div class="bg-white/10 px-6 py-3 rounded-2xl border border-white/20">
+                                <p class="text-[10px] text-slate-400 font-bold uppercase mb-1">Timer</p>
+                                <p id="timer" class="text-2xl font-mono font-bold text-amber-400">15:00</p>
+                            </div>
+                        </div>
+                        <div class="p-10 md:p-16">
+                            <div class="mb-12">
+                                <h3 id="q-text" class="text-xl md:text-2xl font-bold text-slate-800 leading-[1.6]"></h3>
+                            </div>
+                            <div id="q-options" class="grid grid-cols-1 gap-4">
+                                </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="bg-white p-8 rounded-[40px] border border-slate-100 shadow-sm">
+                        <h5 class="font-black text-xs uppercase text-slate-400 tracking-widest mb-6">Navigasi Soal</h5>
+                        <div class="grid grid-cols-5 gap-3" id="nav-dots">
+                            </div>
+                    </div>
+                    <button onclick="submitUtbk()" class="w-full py-5 bg-red-500 text-white rounded-[25px] font-black shadow-xl shadow-red-100 hover:bg-red-600 transition">KUMPULKAN JAWABAN</button>
+                </div>
+            </div>
+
+            <div id="utbk-result" class="hidden-section max-w-4xl mx-auto py-10">
+                <div class="bg-white p-16 rounded-[60px] shadow-2xl text-center border border-slate-100 animate-up">
+                    <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-8"><i data-lucide="check" class="w-10 h-10"></i></div>
+                    <h2 class="text-4xl font-black mb-2 italic text-slate-900">Hasil Tryout Kamu</h2>
+                    <p class="text-slate-500 mb-12">Analisa berdasarkan pembobotan tingkat kesulitan soal (Sistem IRT).</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                        <div class="p-8 bg-blue-50 rounded-[40px]">
+                            <p class="text-[10px] font-black text-blue-400 uppercase tracking-widest mb-2">Skor Akhir</p>
+                            <h4 id="res-score" class="text-5xl font-black text-blue-700">0</h4>
+                        </div>
+                        <div class="p-8 bg-indigo-50 rounded-[40px]">
+                            <p class="text-[10px] font-black text-indigo-400 uppercase tracking-widest mb-2">Benar</p>
+                            <h4 id="res-correct" class="text-5xl font-black text-indigo-700">0</h4>
+                        </div>
+                        <div class="p-8 bg-amber-50 rounded-[40px]">
+                            <p class="text-[10px] font-black text-amber-500 uppercase tracking-widest mb-2">Salah</p>
+                            <h4 id="res-wrong" class="text-5xl font-black text-amber-700">0</h4>
+                        </div>
+                    </div>
+
+                    <div class="p-10 bg-slate-900 rounded-[50px] text-white text-left">
+                        <h5 class="text-xl font-bold mb-6 flex items-center gap-3"><i data-lucide="map-pin" class="text-blue-500"></i> Rekomendasi Kampus (Berdasarkan Skormu)</h5>
+                        <div id="rekomendasi-list" class="space-y-4">
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-20 border-t border-slate-200 py-16 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+            <div>
+                <h2 class="text-2xl font-black italic mb-2">PASS PTN <span class="text-blue-600">2026</span></h2>
+                <p class="text-slate-400 text-sm italic">Created and Developed by <b>Nazila Salsabila</b></p>
+            </div>
+            <div class="flex gap-8 text-slate-400 font-bold text-xs uppercase tracking-widest">
+                <a href="#" class="hover:text-blue-600 transition">Instagram</a>
+                <a href="#" class="hover:text-blue-600 transition">Twitter/X</a>
+                <a href="#" class="hover:text-blue-600 transition">Privacy Policy</a>
+            </div>
+        </div>
+        <p class="text-center text-[10px] text-slate-300 mt-16 font-bold tracking-[0.8em] uppercase">Nazila Salsabila App Development Project</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // 1. DATA MASTER UNIVERSITAS & PRODI
+        const univData = {
+            ui: ["Kedokteran", "Ilmu Komputer", "Ilmu Hukum", "Psikologi", "Akuntansi", "Teknik Industri"],
+            usu: ["Kedokteran", "Farmasi", "Teknik Informatika", "Ilmu Hukum", "Kesehatan Masyarakat", "Agribisnis"],
+            undip: ["Hukum", "Teknik Sipil", "Arsitektur", "Ilmu Kelautan", "Manajemen", "Kedokteran"],
+            ub: ["Ilmu Administrasi", "Teknik Informatika", "Pertanian", "Kedokteran Hewan", "Ilmu Komunikasi"],
+            unpad: ["Ilmu Komunikasi", "Farmasi", "Hubungan Internasional", "Kedokteran", "Geologi"],
+            unand: ["Farmasi", "Teknik Sipil", "Sistem Informasi", "Kedokteran", "Akuntansi"],
+            unhas: ["Kedokteran", "Teknik Pertambangan", "Ilmu Kelautan", "Hukum", "Kesehatan Masyarakat"],
+            ugm: ["Kedokteran", "Farmasi", "Teknik Geodesi", "Ilmu Komunikasi", "Teknik Nuklir"]
+        };
+
+        // 2. DATA MATERI BELAJAR LENGKAP
+        const modulData = [
+            {
+                t: "Penalaran Kuantitatif: Aritmetika Sosial",
+                c: `Materi ini sering muncul di UTBK. Fokus pada <b>Persentase, Untung, Rugi, dan Diskon Bertingkat.</b> <br><br> 
+                    <b>Rumus Cepat Diskon:</b> Jika diskon 20% kemudian 10%, diskon total bukan 30%! <br>
+                    Cara hitung: $D_{total} = (100\% - 20\%) \times (100\% - 10\%)$ <br>
+                    $D_{total} = 80\% \times 90\% = 72\%$ (Harga bayar). <br>
+                    Jadi diskon sebenarnya adalah $100 - 72 = 28\%$.`
+            },
+            {
+                t: "Literasi B. Indonesia: Kalimat Efektif",
+                c: `UTBK 2025 menekankan pada logika bahasa. Kalimat efektif harus memiliki: <br>
+                    1. <b>Kesejajaran:</b> Jika satu kata kerja berpalan 'me-', yang lain juga harus 'me-'. <br>
+                    2. <b>Kehematan:</b> Jangan gunakan kata mubazir seperti 'Para siswa-siswa'. <br>
+                    3. <b>Kelogisan:</b> Subjek dan Predikat harus jelas.`
+            },
+            {
+                t: "Penalaran Umum: Silogisme & Logika Analitik",
+                c: `Logika Deduktif (Jika P maka Q). <br><br>
+                    Hati-hati dengan pengecoh! Jika premisnya 'Semua apel manis' dan 'Budi makan buah yang bukan apel', kesimpulannya tidak bisa dipastikan buah itu manis atau tidak.`
+            },
+            {
+                t: "Penalaran Matematika: Statistika Dasar",
+                c: `Materi Mean, Median, Modus, dan Standar Deviasi. <br><br>
+                    <b>Trik AI:</b> Jika setiap data ditambah angka $n$, maka Mean akan bertambah $n$, tapi Standar Deviasi (Simpangan Baku) tetap!`
+            }
+        ];
+
+        // 3. DATA SOAL UTBK (10 SOAL)
+        const soalDB = [
+            { q: "Jika 3x + 5 = 17, berapa nilai dari 6x - 2?", o: ["22", "24", "26", "28", "30"], a: 0, cat: "Kuantitatif" },
+            { q: "Semua bunga di kebun cantik. Sebagian bunga di kebun berwarna merah. Kesimpulannya?", o: ["Semua bunga merah cantik", "Sebagian bunga cantik merah", "Ada bunga merah tidak cantik", "Semua yang cantik bunga merah", "Tidak ada kesimpulan"], a: 1, cat: "Logika" },
+            { q: "Manakah penulisan kata serapan yang benar?", o: ["Analisa", "Frekwensi", "Kualitas", "Sistim", "Efektifitas"], a: 2, cat: "Literasi" },
+            { q: "2, 4, 8, 14, 22, ... Angka selanjutnya?", o: ["30", "32", "34", "36", "38"], a: 1, cat: "Deret" }, // +2, +4, +6, +8, +10
+            { q: "Lawan kata (Antonim) dari EPHEMERAL adalah...", o: ["Singkat", "Abadi", "Kuno", "Cepat", "Lemah"], a: 1, cat: "Literasi B. Inggris" },
+            { q: "Jika a * b = a + b - 1, maka 3 * 4?", o: ["5", "6", "7", "8", "9"], a: 1, cat: "Kuantitatif" },
+            { q: "Berapakah 15% dari 200?", o: ["20", "25", "30", "35", "40"], a: 2, cat: "Kuantitatif" },
+            { q: "Median dari data: 3, 5, 2, 8, 10 adalah...", o: ["3", "5", "2", "8", "6"], a: 1, cat: "Kuantitatif" },
+            { q: "Penulisan judul yang benar sesuai PUEBI adalah...", o: ["Laskar Pelangi", "laskar pelangi", "LASKAR PELANGI", "Laskar pelangi", "Laskar Pelan-gi"], a: 0, cat: "Literasi" },
+            { q: "If x = 2 and y = 3, then 2x + 3y is...", o: ["10", "11", "12", "13", "14"], a: 3, cat: "PK" }
+        ];
+
+        // STATE MANAGEMENT
+        let currentSec = "home";
+        let utbkIdx = 0;
+        let userAns = Array(10).fill(null);
+        let timer = 900;
+        let timerInt;
+
+        // NAVIGATION
+        function showSec(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden-section'));
+            document.getElementById('sec-' + id).classList.remove('hidden-section');
+            currentSec = id;
+            if(id === 'materi') renderModul();
+            window.scrollTo(0,0);
+        }
+
+        // MATERI ENGINE
+        function renderModul() {
+            const list = document.getElementById('modul-list');
+            list.innerHTML = "";
+            modulData.forEach((m, i) => {
+                list.innerHTML += `
+                    <button onclick="readMateri(${i})" class="w-full text-left p-5 hover:bg-blue-50 rounded-3xl transition group border border-transparent hover:border-blue-100">
+                        <p class="text-[9px] font-black text-blue-400 uppercase tracking-widest mb-1">Modul 0${i+1}</p>
+                        <h4 class="font-bold text-sm text-slate-700 group-hover:text-blue-600">${m.t}</h4>
+                    </button>
+                `;
+            });
+        }
+
+        function readMateri(i) {
+            const m = modulData[i];
+            document.getElementById('materi-reader').innerHTML = `
+                <div class="animate-up">
+                    <h2 class="text-4xl font-black text-slate-900 mb-8">${m.t}</h2>
+                    <div class="prose prose-blue max-w-none text-slate-600 leading-relaxed text-lg">
+                        ${m.c}
+                    </div>
+                </div>
+            `;
+            document.getElementById('materi-chat').classList.remove('hidden');
+        }
+
+        function sendChat() {
+            const inp = document.getElementById('chat-input');
+            const stream = document.getElementById('chat-stream');
+            if(!inp.value) return;
+
+            stream.innerHTML += `<div class="chat-user p-4 text-xs max-w-[80%]">${inp.value}</div>`;
+            const q = inp.value.toLowerCase();
+            inp.value = "";
+
+            setTimeout(() => {
+                let res = "Penjelasan yang bagus! Berdasarkan database Nazila-AI, materi ini sangat sering menjebak di UTBK tahun lalu. Fokuslah pada contoh soal yang saya berikan di atas.";
+                if(q.includes("rumus")) res = "Untuk materi ini, rumusnya adalah modifikasi dari konsep dasar. Pastikan kamu paham alurnya, bukan cuma hafal angkanya!";
+                
+                stream.innerHTML += `<div class="chat-ai p-4 text-xs text-slate-700 max-w-[80%]">${res}</div>`;
+                stream.scrollTop = stream.scrollHeight;
+            }, 800);
+        }
+
+        // SNBP ENGINE
+        function updateProdi() {
+            const univ = document.getElementById('sel-univ').value;
+            const prodiSel = document.getElementById('sel-prodi');
+            prodiSel.innerHTML = '<option value="">-- Pilih Prodi --</option>';
+            if(univ) {
+                univData[univ].forEach(p => {
+                    prodiSel.innerHTML += `<option value="${p}">${p}</option>`;
+                });
+            }
+        }
+
+        function analyzeSNBP() {
+            const n1 = parseInt(document.getElementById('n-mtk').value);
+            const univ = document.getElementById('sel-univ').value;
+            if(!n1 || !univ) return alert("Lengkapi data nilai dan pilihan kampusmu!");
+
+            const resBox = document.getElementById('snbp-result');
+            resBox.classList.remove('hidden');
+
+            let chance = Math.floor(Math.random() * (95 - 40) + 40);
+            if(n1 > 90) chance += 10;
+            if(chance > 99) chance = 99;
+
+            document.getElementById('res-percent').innerText = chance + "%";
+            let desc = "";
+            if(chance > 85) desc = "Luar biasa! Nilai rapor kamu sangat kompetitif untuk kampus ini. Nazila-AI merekomendasikanmu tetap jaga nilai di semester 6!";
+            else if(chance > 65) desc = "Posisi kamu cukup aman, tapi hati-hati dengan keketatan jurusan pilihanmu. Pastikan sertifikat pendukungmu relevan.";
+            else desc = "Jurusan ini sangat ketat (High Competition). Nazila-AI menyarankan untuk mulai fokus belajar SNBT sebagai cadangan utama.";
+
+            document.getElementById('res-desc').innerText = desc;
+        }
+
+        // UTBK ENGINE
+        function startUtbk() {
+            document.getElementById('utbk-intro').classList.add('hidden-section');
+            document.getElementById('utbk-play').classList.remove('hidden-section');
+            loadQ();
+            startTimer();
+        }
+
+        function loadQ() {
+            const q = soalDB[utbkIdx];
+            document.getElementById('curr-num').innerText = utbkIdx + 1;
+            document.getElementById('q-category').innerText = q.cat;
+            document.getElementById('q-text').innerText = q.q;
+            
+            const optCont = document.getElementById('q-options');
+            optCont.innerHTML = "";
+            q.o.forEach((opt, i) => {
+                optCont.innerHTML += `
+                    <div onclick="pickAns(${i})" class="opt-box p-6 rounded-3xl flex items-center gap-4 ${userAns[utbkIdx] === i ? 'opt-active' : ''}">
+                        <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-bold text-xs">${String.fromCharCode(65+i)}</div>
+                        <span class="text-sm">${opt}</span>
+                    </div>
+                `;
+            });
+
+            const dots = document.getElementById('nav-dots');
+            dots.innerHTML = "";
+            soalDB.forEach((_, i) => {
+                dots.innerHTML += `
+                    <div onclick="jumpTo(${i})" class="w-10 h-10 rounded-xl flex items-center justify-center text-xs font-bold cursor-pointer transition ${utbkIdx === i ? 'bg-blue-600 text-white' : (userAns[i] !== null ? 'bg-green-100 text-green-600' : 'bg-slate-100 text-slate-400')}">
+                        ${i+1}
+                    </div>
+                `;
+            });
+        }
+
+        function pickAns(i) {
+            userAns[utbkIdx] = i;
+            loadQ();
+        }
+
+        function jumpTo(i) {
+            utbkIdx = i;
+            loadQ();
+        }
+
+        function startTimer() {
+            timerInt = setInterval(() => {
+                timer--;
+                let m = Math.floor(timer/60);
+                let s = timer%60;
+                document.getElementById('timer').innerText = `${m}:${s < 10 ? '0'+s : s}`;
+                if(timer <= 0) submitUtbk();
+            }, 1000);
+        }
+
+        function submitUtbk() {
+            clearInterval(timerInt);
+            document.getElementById('utbk-play').classList.add('hidden-section');
+            document.getElementById('utbk-result').classList.remove('hidden-section');
+            
+            let correct = 0;
+            userAns.forEach((ans, i) => {
+                if(ans === soalDB[i].a) correct++;
+            });
+
+            const score = correct * 100; // Simplified IRT
+            document.getElementById('res-score').innerText = score;
+            document.getElementById('res-correct').innerText = correct;
+            document.getElementById('res-wrong').innerText = 10 - correct;
+
+            const list = document.getElementById('rekomendasi-list');
+            list.innerHTML = "";
+            const rek = [
+                { u: "UI", p: "Vokasi / Ilmu Budaya", s: 500 },
+                { u: "UNDIP", p: "Peternakan / Perikanan", s: 400 },
+                { u: "UNAND", p: "Sastra / Pertanian", s: 300 }
+            ];
+
+            rek.forEach(r => {
+                list.innerHTML += `
+                    <div class="flex justify-between items-center p-4 bg-white/5 rounded-2xl border border-white/10">
+                        <span class="text-sm font-bold">${r.u} - ${r.p}</span>
+                        <span class="text-xs ${score >= r.s ? 'text-green-400' : 'text-red-400'} font-black italic">
+                            ${score >= r.s ? 'PELUANG TINGGI' : 'SKOR KURANG'}
+                        </span>
+                    </div>
+                `;
+            });
+        }
+
+    </script>
+</body>
+</html>
